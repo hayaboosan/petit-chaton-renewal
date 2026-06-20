@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Petit Chaton リニューアル たたき台 — 案比較</title>
+  <link rel="icon" type="image/gif" href="images/PCsite-favicon.gif" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital@0;1&display=swap" />
+  <style>
+    :root{
+      --olive:#ABAC70; --olive-ink:#6F7038; --nuit:#2A2A47; --orrose:#C98E76;
+      --ink:#333; --serif:"EB Garamond",serif; --disp:"Cormorant Garamond",serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.8;background:#FBF8F4}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:68rem;margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) 1.25rem}
+    .head{text-align:center;margin:0 auto 2.6rem;max-width:40rem}
+    .kicker{font-family:var(--serif);font-style:italic;color:var(--olive-ink);letter-spacing:.06em;margin:0 0 .5rem}
+    h1{font-family:var(--disp);font-weight:500;font-size:clamp(1.8rem,5vw,2.6rem);color:var(--nuit);margin:0 0 .8rem;letter-spacing:.02em}
+    .head p{color:#555;margin:0;font-size:1rem}
+    .cards{display:grid;grid-template-columns:1fr;gap:1.6rem}
+    @media(min-width:600px){.cards{grid-template-columns:1fr 1fr;gap:1.8rem}}
+    .card{display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;
+      box-shadow:0 18px 50px -28px rgba(42,42,71,.45);border:1px solid rgba(0,0,0,.05);
+      transition:transform .3s ease, box-shadow .3s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 28px 60px -28px rgba(42,42,71,.55)}
+    .thumb{height:170px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .thumb.p1{background:var(--olive)}
+    .thumb.p2{background:linear-gradient(180deg,#2A2A47,#5A5A86 55%,#C9BCD8 85%,#F3D9D3)}
+    .thumb.p3{background:linear-gradient(150deg,#F7E1E4,#E7E2F3)}
+    .thumb.p3 .label{color:#B06B5E;text-shadow:0 1px 10px rgba(255,255,255,.5)}
+    .thumb.p3 .star{position:absolute;color:#E2A8A0;font-size:1.1rem}
+    .thumb.p3 .s1{top:26px;left:38px}.thumb.p3 .s2{top:60px;right:44px;color:#F4D9C4}.thumb.p3 .s3{bottom:30px;left:60px;color:#F4D9C4}
+    .thumb.p4{background:radial-gradient(120% 100% at 50% 0%,#2C3022,#23261C 60%,#1A1C15)}
+    .thumb.p4 .label{color:#D8C39A;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+    .thumb.p4 .gem{position:absolute;width:7px;height:7px;background:#C2A878;transform:rotate(45deg)}
+    .thumb.p4 .g1{top:34px;left:46px}.thumb.p4 .g2{bottom:34px;right:54px;opacity:.7}
+    .thumb .label{font-family:var(--disp);font-size:2rem;color:#fff;letter-spacing:.04em;text-shadow:0 2px 16px rgba(0,0,0,.25)}
+    .thumb.p2 .moon{position:absolute;top:24px;right:30px;width:34px;height:34px;border-radius:50%;
+      box-shadow:inset -7px 3px 0 0 #FBF8F4, 0 0 16px 3px rgba(232,196,176,.5)}
+    .body{padding:1.5rem 1.5rem 1.7rem;display:flex;flex-direction:column;flex:1}
+    .body h2{font-family:var(--serif);font-size:1.3rem;color:var(--nuit);margin:0 0 .2rem}
+    .tagjp{color:var(--olive-ink);font-family:var(--serif);font-style:italic;margin:0 0 .8rem}
+    .body p{font-size:.93rem;color:#555;margin:0 0 1.2rem;flex:1}
+    .meta{font-size:.82rem;color:#888;margin:0 0 1.2rem;line-height:1.7}
+    .meta b{color:#555;font-weight:600}
+    .go{align-self:flex-start;font-family:var(--serif);font-size:1.05rem;padding:.6rem 1.5rem;border-radius:999px;
+      border:1px solid var(--olive-ink);color:#fff;background:var(--olive-ink);transition:opacity .25s ease}
+    .go.alt{border-color:var(--orrose);background:var(--orrose);color:#2a2233}
+    .go.alt3{border-color:#B06B5E;background:#E2A8A0;color:#4A3A36}
+    .go.alt4{border-color:#C2A878;background:#C2A878;color:#23261C}
+    .go:hover{opacity:.85}
+    .foot{text-align:center;color:#999;font-size:.82rem;margin-top:2.6rem}
+    .foot a{color:var(--olive-ink);text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Petit Chaton — Renewal Draft</p>
+      <h1>サイトリニューアル たたき台</h1>
+      <p>4つの方向性を用意しました。カードから各案のフルページをご覧いただけます。</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="pattern1/">
+        <div class="thumb p1"><span class="label">Pattern&nbsp;1</span></div>
+        <div class="body">
+          <h2>現状テイストのリフォーム</h2>
+          <p class="tagjp">いまの良さを活かして磨く</p>
+          <p>オリーブ帯ヘッダー・白背景・EB Garamond という現行のDNAを保ったまま、ヒーローにCTAを追加し、3点目（PC001）と「選ばれる理由」「ギフト/Amazon導線」を補強した堅実な刷新案。</p>
+          <p class="meta"><b>変更度</b> 小〜中 ／ <b>Webフォント</b> EB Garamond のみ（現行どおり） ／ <b>印象</b> 清潔・親しみ</p>
+          <span class="go">Pattern 1 を見る</span>
+        </div>
+      </a>
+      <a class="card" href="pattern2/">
+        <div class="thumb p2"><span class="moon" aria-hidden="true"></span><span class="label">Pattern&nbsp;2</span></div>
+        <div class="body">
+          <h2>Clair de Chaton（青の時間）</h2>
+          <p class="tagjp">世界観から作り替える</p>
+          <p>薄明のCSSグラデ空＋三日月＋星屑のヒーロー（写真ゼロ）。ローズゴールドを主役に、オリーブはフッターの“署名色”へ。明朝＋Cormorant で幻想的ロマンスへ振り切った大胆案。</p>
+          <p class="meta"><b>変更度</b> 大 ／ <b>Webフォント</b> ＋Cormorant・Noto Serif JP ／ <b>印象</b> 幻想的・上品・特別</p>
+          <span class="go alt">Pattern 2 を見る</span>
+        </div>
+      </a>
+      <a class="card" href="pattern3/">
+        <div class="thumb p3">
+          <span class="star s1" aria-hidden="true">✦</span><span class="star s2" aria-hidden="true">✦</span><span class="star s3" aria-hidden="true">✦</span>
+          <span class="label">Pattern&nbsp;3</span>
+        </div>
+        <div class="body">
+          <h2>Sugar &amp; Stardust（やわらかキュート）</h2>
+          <p class="tagjp">甘く可憐に、明るく</p>
+          <p>ミルク色＋ベビーピンク／ラベンダーのパステルに、ローズゴールドの星屑をひとつまみ。丸ゴシック＋まるい“ギフトボックス”カードで、商品本来の可憐さを前面に出した親しみやすい案。</p>
+          <p class="meta"><b>変更度</b> 中〜大 ／ <b>Webフォント</b> ＋Fraunces・Zen Maru Gothic ／ <b>印象</b> 甘い・かわいい・ギフト</p>
+          <span class="go alt3">Pattern 3 を見る</span>
+        </div>
+      </a>
+      <a class="card" href="pattern4/">
+        <div class="thumb p4">
+          <span class="gem g1" aria-hidden="true"></span><span class="gem g2" aria-hidden="true"></span>
+          <span class="label">Pattern&nbsp;4</span>
+        </div>
+        <div class="body">
+          <h2>Le Cadeau（贈り物ブティック）</h2>
+          <p class="tagjp">贈り物として選びやすく</p>
+          <p>深いフォレスト×シャンパンゴールドの中性的で上質なトーン。甘さを抑え、「贈り物に迷ったら」のガイド・「迷ったらこれ」の指名・ギフト体裁の安心材料を前面に。贈る人が迷わず選べる導線。</p>
+          <p class="meta"><b>変更度</b> 大 ／ <b>Webフォント</b> ＋Noto Serif JP（本文はsans） ／ <b>印象</b> 上質・中性的・安心</p>
+          <span class="go alt4">Pattern 4 を見る</span>
+        </div>
+      </a>
+    </div>
+    <p class="foot">Petit Chaton リニューアル比較用サンプル（検討中のデザイン案です）。</p>
+  </div>
+</body>
+</html>

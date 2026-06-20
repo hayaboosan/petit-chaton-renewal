@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Petit Chaton（プチシャトン）｜猫モチーフのコスチュームジュエリー</title>
+  <meta name="description" content="夜と朝のあいだ、いちばん夢に近い時間に。三日月に寄り添う子猫や蝶をかたどり、ハート型の天然石をあしらった繊細なローズゴールドのネックレス。猫モチーフのジュエリーブランド「Petit Chaton（プチシャトン）」。" />
+
+  <!-- ▼ たたき台メモ：本番化の際はここを Astro の Layout.astro 相当へ移植（OGP/JSON-LD/canonical は現行サイトの値を流用） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Petit Chaton" />
+  <meta property="og:title" content="Petit Chaton（プチシャトン）｜猫モチーフのコスチュームジュエリー" />
+  <meta property="og:locale" content="ja_JP" />
+
+  <link rel="icon" type="image/gif" href="../images/PCsite-favicon.gif" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital@0;1&family=Noto+Serif+JP:wght@300;400;500&display=swap" />
+
+  <style>
+    :root {
+      /* ── Clair de Chaton パレット ───────────────────────── */
+      --nuit:        #2A2A47;  /* 夜明け前の藍：本文・濃色テキスト・フッター地 */
+      --bleu:        #5A5A86;  /* 青の時間：サブテキスト・キャプション・罫線 */
+      --lavande:     #C9BCD8;  /* ラベンダーの靄：アクセント面 */
+      --lavande-pale:#EDE7F2;  /* 広面セクション背景 */
+      --aube:        #F3D9D3;  /* 夜明けのバラ：地平・ホバー下地 */
+      --orrose:      #C98E76;  /* ローズゴールド：主役アクセント（枠・三日月・飾り罫） */
+      --orrose-ink:  #A86A52;  /* ローズゴールド（文字用・淡背景でAA確保） */
+      --orrose-clair:#E8C4B0;  /* 淡ローズゴールド箔：星屑グロウ・装飾のみ */
+      --etoile:      #FBF8F4;  /* 星屑の白金：ベース背景・カード面 */
+      --olive:       #ABAC70;  /* 記憶のオリーブ：フッター署名色 */
+      --olive-ink:   #6F7038;  /* オリーブ文字用（継承） */
+
+      --maxw: 60rem;
+      --serif-disp: "Cormorant Garamond", "Noto Serif JP", serif;       /* 見出し欧文 */
+      --serif-body: "EB Garamond", "Noto Serif JP", serif;             /* 本文欧文 */
+      --serif-jp:   "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --ease: cubic-bezier(.22,.61,.36,1);
+    }
+
+    *,*::before,*::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--serif-jp);
+      color: var(--nuit);
+      background: var(--etoile);
+      line-height: 1.9;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--orrose-ink); outline-offset: 3px; border-radius: 2px; }
+
+    /* ── 共通：英字ラベル（small-caps）─────────────────── */
+    .eyebrow {
+      font-family: var(--serif-body);
+      font-variant: small-caps;
+      letter-spacing: .26em;
+      font-size: .82rem;
+      color: var(--bleu);
+      margin: 0 0 .9rem;
+    }
+
+    /* ── 共通：セクション見出し（中央・伸びる飾り罫）────── */
+    .section { max-width: var(--maxw); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) 1.25rem; }
+    .section-head { text-align: center; margin: 0 auto 3rem; max-width: 40rem; }
+    .section-title {
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif-disp);
+      font-variant: small-caps;
+      letter-spacing: .14em;
+      color: var(--orrose-ink);
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 500;
+      margin: 0 0 1rem;
+    }
+    .section-title::before, .section-title::after {
+      content: ""; height: 1px; background: var(--orrose);
+      width: clamp(1.5rem, 8vw, 4.5rem); opacity: .8;
+    }
+    .section-title::before { margin-right: 1.1rem; }
+    .section-title::after  { margin-left: 1.1rem; }
+    .section-jp {
+      font-family: var(--serif-jp); font-weight: 500;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      color: var(--nuit); margin: 0 0 1rem; letter-spacing: .03em;
+    }
+    .section-lead { color: var(--bleu); font-size: 1rem; margin: 0 auto; max-width: 34rem; }
+
+    /* ── ボタン（ローズゴールドpill）───────────────────── */
+    .btn {
+      --b: var(--orrose);
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--serif-body); font-variant: small-caps; letter-spacing: .12em;
+      font-size: 1.02rem; line-height: 1;
+      padding: .85rem 1.9rem; border-radius: 999px;
+      border: 1px solid var(--b);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .btn .arrow { transition: transform .3s var(--ease); }
+    .btn-fill { background: var(--orrose); color: #fffaf6; box-shadow: 0 8px 22px -10px rgba(168,106,82,.7); }
+    .btn-fill:hover { background: #d59c85; transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(168,106,82,.85); }
+    .btn-fill:hover .arrow { transform: translateX(4px); }
+    .btn-ghost { color: var(--orrose-ink); background: transparent; }
+    .btn-ghost:hover { background: rgba(201,142,118,.1); transform: translateY(-2px); }
+    .btn-ghost:hover .arrow { transform: translateX(4px); }
+    /* 薄明帯の中（暗背景）のボタン */
+    .on-dark .btn-fill { background: var(--orrose); color: #2a2233; }
+    .on-dark .btn-ghost { color: var(--aube); border-color: var(--orrose-clair); }
+    .on-dark .btn-ghost:hover { background: rgba(232,196,176,.14); }
+
+    /* ════════════════ ヘッダー（透過オーバーレイ）════════ */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
+      transition: background-color .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease);
+    }
+    .site-header.scrolled {
+      background: rgba(251,248,244,.92);
+      box-shadow: 0 1px 0 rgba(90,90,134,.14);
+      backdrop-filter: saturate(1.1) blur(6px);
+      padding-top: .7rem; padding-bottom: .7rem;
+    }
+    .brand { line-height: 0; }
+    .brand img { height: 24px; width: auto; }
+    @media (min-width:768px){ .brand img { height: 28px; } }
+    .brand .logo-dark { display: none; }
+    .scrolled .brand .logo-light { display: none; }
+    .scrolled .brand .logo-dark  { display: block; }
+    .header-nav { display: flex; align-items: center; gap: clamp(1rem,3vw,1.8rem); }
+    .header-nav a {
+      font-family: var(--serif-body); font-variant: small-caps; letter-spacing: .2em;
+      font-size: .92rem; color: var(--etoile);
+      padding-bottom: 2px; background-image: linear-gradient(var(--orrose-clair),var(--orrose-clair));
+      background-size: 0% 1px; background-repeat: no-repeat; background-position: left bottom;
+      transition: background-size .3s var(--ease), color .3s var(--ease);
+    }
+    .header-nav a:hover { background-size: 100% 1px; }
+    .scrolled .header-nav a { color: var(--nuit); background-image: linear-gradient(var(--orrose),var(--orrose)); }
+
+    /* ════════════════ ヒーロー｜L'heure bleue ════════════ */
+    .hero {
+      position: relative; isolation: isolate;
+      min-height: min(90svh, 760px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 7rem 1.25rem 4rem;
+      background: linear-gradient(180deg,
+        #2A2A47 0%, #34335a 22%, #5A5A86 46%, #8f81a8 64%,
+        #C9BCD8 82%, #F3D9D3 100%);
+      overflow: hidden;
+    }
+    /* CSS星屑（2層・時間差でまたたく） */
+    .hero .stars, .hero .stars2 {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    }
+    .hero .stars {
+      background-image:
+        radial-gradient(1.4px 1.4px at 12% 18%, #fff 99%, transparent),
+        radial-gradient(1.2px 1.2px at 26% 32%, #fdeede 99%, transparent),
+        radial-gradient(1.5px 1.5px at 44% 12%, #fff 99%, transparent),
+        radial-gradient(1.1px 1.1px at 62% 26%, #f3e6ff 99%, transparent),
+        radial-gradient(1.6px 1.6px at 78% 16%, #fff 99%, transparent),
+        radial-gradient(1.2px 1.2px at 88% 34%, #ffe9d6 99%, transparent),
+        radial-gradient(1.3px 1.3px at 33% 8%, #fff 99%, transparent);
+      animation: twinkle 9s ease-in-out infinite;
+    }
+    .hero .stars2 {
+      background-image:
+        radial-gradient(1.1px 1.1px at 18% 40%, #fff 99%, transparent),
+        radial-gradient(1.3px 1.3px at 52% 38%, #ffeede 99%, transparent),
+        radial-gradient(1px 1px at 70% 44%, #fff 99%, transparent),
+        radial-gradient(1.4px 1.4px at 84% 50%, #f1e6ff 99%, transparent),
+        radial-gradient(1.1px 1.1px at 8% 30%, #fff 99%, transparent),
+        radial-gradient(1.2px 1.2px at 38% 52%, #fff 99%, transparent);
+      animation: twinkle 11s ease-in-out infinite .8s;
+      opacity: .7;
+    }
+    @keyframes twinkle { 0%,100%{opacity:.45} 50%{opacity:1} }
+
+    /* CSS三日月（inset影で欠け月＋外周グロウ） */
+    .moon {
+      position: absolute; top: 12%; right: 15%; z-index: -1;
+      width: clamp(54px, 9vw, 86px); aspect-ratio: 1; border-radius: 50%;
+      background: transparent;
+      box-shadow:
+        inset -15px 7px 0 0 #FBF8F4,
+        0 0 28px 6px rgba(232,196,176,.45),
+        0 0 64px 16px rgba(232,196,176,.16);
+      animation: moonglow 6s ease-in-out infinite;
+    }
+    @keyframes moonglow {
+      0%,100% { box-shadow: inset -15px 7px 0 0 #FBF8F4, 0 0 24px 5px rgba(232,196,176,.4), 0 0 56px 14px rgba(232,196,176,.13); }
+      50%     { box-shadow: inset -15px 7px 0 0 #FBF8F4, 0 0 34px 9px rgba(232,196,176,.6), 0 0 76px 20px rgba(232,196,176,.22); }
+    }
+
+    .hero-inner { max-width: 36rem; }
+    .hero-brand {
+      font-family: var(--serif-disp); font-weight: 400;
+      font-size: clamp(2.8rem, 9vw, 5rem); line-height: 1.05;
+      color: var(--etoile); letter-spacing: .02em; margin: 0;
+      text-shadow: 0 2px 30px rgba(20,18,40,.45);
+    }
+    .hero-tag {
+      font-family: var(--serif-disp); font-style: italic; font-weight: 400;
+      font-size: clamp(1.05rem, 3vw, 1.5rem); color: var(--orrose-clair);
+      margin: 1.1rem 0 .3rem; letter-spacing: .02em;
+    }
+    .hero-sub {
+      font-family: var(--serif-jp); font-weight: 300; color: #efe7f2;
+      font-size: clamp(.92rem, 2.4vw, 1.05rem); letter-spacing: .08em;
+      margin: 0 0 2.2rem; text-shadow: 0 1px 16px rgba(20,18,40,.4);
+    }
+    .hero .btn-fill { background: var(--orrose); color: #2a2233; box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); }
+    .hero .btn-fill:hover { background: #e0a98f; }
+    .scroll-hint {
+      position: absolute; bottom: 1.6rem; left: 50%; transform: translateX(-50%);
+      width: 1px; height: 42px; background: linear-gradient(var(--orrose-clair), transparent);
+      z-index: -1;
+    }
+
+    /* ════════════════ イントロ・リード ══════════════════ */
+    .intro { text-align: center; padding: clamp(4rem,9vw,7rem) 1.25rem; max-width: 44rem; margin: 0 auto; }
+    .intro-lead {
+      font-family: var(--serif-jp); font-weight: 300;
+      font-size: clamp(1.4rem, 4.5vw, 2.2rem); line-height: 1.7;
+      color: var(--nuit); letter-spacing: .04em; margin: 0 0 1.6rem;
+    }
+    .intro-body { color: var(--bleu); font-size: 1.02rem; margin: 0 auto; max-width: 32rem; }
+
+    /* ════════════════ COLLECTION（zig-zag見開き）═════════ */
+    .collection { background: linear-gradient(180deg, var(--etoile), var(--lavande-pale)); }
+    .product {
+      display: grid; grid-template-columns: 1fr; gap: 1.5rem 3rem; align-items: center;
+      margin: 0 auto 4rem; max-width: 54rem;
+    }
+    @media (min-width:768px){
+      .product { grid-template-columns: 1fr 1fr; gap: 2rem 3.5rem; margin-bottom: 5.5rem; }
+      .product:nth-child(even) .product-media { order: 2; }
+    }
+    .product:last-child { margin-bottom: 0; }
+    .product-media {
+      position: relative; border-radius: 8px; overflow: hidden;
+      background: var(--lavande-pale);
+      box-shadow: 0 18px 40px -24px rgba(90,90,134,.55);
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    .product-media::after {
+      content: ""; position: absolute; inset: 0; border-radius: 8px;
+      border: 1px solid rgba(201,142,118,.55); pointer-events: none;
+      transition: border-color .4s var(--ease);
+    }
+    .product:hover .product-media { transform: translateY(-6px); box-shadow: 0 26px 50px -24px rgba(201,142,118,.6); }
+    .product:hover .product-media::after { border-color: var(--orrose); }
+    .product-media img { width: 100%; height: auto; }
+    .product-num { font-family: var(--serif-body); color: var(--orrose-ink); font-variant: small-caps; letter-spacing: .24em; font-size: .78rem; margin: 0 0 .5rem; }
+    .product-name { font-family: var(--serif-disp); font-weight: 500; font-size: clamp(1.5rem,4vw,2rem); color: var(--nuit); letter-spacing: .03em; margin: 0 0 .2rem; }
+    .product-jp { font-family: var(--serif-jp); font-weight: 500; color: var(--orrose-ink); font-size: 1.05rem; margin: 0 0 1rem; }
+    .product-desc { color: var(--bleu); font-size: .98rem; margin: 0 0 1.4rem; }
+    .product-link {
+      font-family: var(--serif-body); font-variant: small-caps; letter-spacing: .14em; font-size: 1rem;
+      color: var(--orrose-ink); display: inline-flex; align-items: center; gap: .45rem;
+      background-image: linear-gradient(var(--orrose),var(--orrose));
+      background-size: 0% 1px; background-repeat: no-repeat; background-position: left bottom; padding-bottom: 3px;
+      transition: background-size .3s var(--ease);
+    }
+    .product:hover .product-link, .product-link:hover { background-size: 100% 1px; }
+    .product-link .arrow { transition: transform .3s var(--ease); }
+    .product-link:hover .arrow { transform: translateX(4px); }
+
+    /* ════════════════ MOONLIT スポットライト（薄明帯）═══ */
+    .spotlight {
+      background: linear-gradient(135deg, #2A2A47 0%, #46436e 45%, #6E5A78 78%, #9d7e87 100%);
+      color: var(--etoile); position: relative; overflow: hidden;
+    }
+    .spotlight .section { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+    @media (min-width:860px){ .spotlight .section { grid-template-columns: 1.05fr .95fr; gap: 4rem; } }
+    .spotlight-media { border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); position: relative; }
+    .spotlight-media::after { content:""; position:absolute; inset:0; border-radius:10px; border:1px solid rgba(232,196,176,.4); }
+    .spotlight .eyebrow { color: var(--orrose-clair); }
+    .spotlight-title { font-family: var(--serif-jp); font-weight: 500; font-size: clamp(1.5rem,4.5vw,2.2rem); line-height: 1.6; margin: 0 0 1.2rem; letter-spacing: .04em; }
+    .spotlight-en { font-family: var(--serif-disp); font-style: italic; color: var(--orrose-clair); font-size: 1.2rem; margin: 0 0 1.4rem; }
+    .spotlight-body { color: #e7e0ee; font-size: 1.02rem; margin: 0 0 2rem; }
+
+    /* ════════════════ CONCEPT ═══════════════════════════ */
+    .concept-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+    @media (min-width:860px){ .concept-grid { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+    .concept-body { color: var(--nuit); font-size: 1.05rem; }
+    .concept-body p { margin: 0 0 1.4rem; }
+    .concept-img { border-radius: 8px; overflow: hidden; box-shadow: 0 18px 40px -26px rgba(90,90,134,.5); background: var(--etoile); }
+
+    /* ════════════════ WHY（3つの理由）═══════════════════ */
+    .why { background: linear-gradient(180deg, var(--lavande-pale), var(--etoile)); }
+    .reasons { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width:768px){ .reasons { grid-template-columns: repeat(3,1fr); gap: 1.8rem; } }
+    .reason {
+      background: var(--etoile); border: 1px solid rgba(201,142,118,.35); border-radius: 10px;
+      padding: 2rem 1.6rem; text-align: center;
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+    }
+    .reason:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -22px rgba(201,142,118,.5); border-color: var(--orrose); }
+    .reason-no { font-family: var(--serif-disp); font-style: italic; font-size: 1.6rem; color: var(--orrose); display: block; margin-bottom: .4rem; }
+    .reason h3 { font-family: var(--serif-jp); font-weight: 500; font-size: 1.15rem; color: var(--nuit); margin: 0 0 .8rem; }
+    .reason p { color: var(--bleu); font-size: .94rem; margin: 0; line-height: 1.85; }
+
+    /* ════════════════ GIFT / クロージングCTA（薄明帯）════ */
+    .gift {
+      background: linear-gradient(135deg, #2A2A47 0%, #5A5A86 42%, #9d81a0 72%, #F3D9D3 100%);
+      color: var(--etoile); text-align: center; position: relative; overflow: hidden;
+    }
+    .gift .section { max-width: 40rem; }
+    .gift-title { font-family: var(--serif-jp); font-weight: 500; font-size: clamp(1.4rem,4.5vw,2.1rem); line-height: 1.6; margin: 0 0 1.4rem; letter-spacing: .03em; text-shadow: 0 2px 20px rgba(20,18,40,.35); }
+    .gift-body { color: #efe7f2; font-size: 1.05rem; margin: 0 0 2.4rem; }
+    .gift-cta { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+
+    /* ════════════════ CARE（細字）═══════════════════════ */
+    .care { max-width: 44rem; margin: 0 auto; padding: clamp(3rem,7vw,4.5rem) 1.25rem; text-align: center; }
+    .care .eyebrow { text-align: center; }
+    .care p { color: var(--bleu); font-size: .9rem; line-height: 2; margin: 0; }
+
+    /* ════════════════ フッター（オリーブ署名）═══════════ */
+    .site-footer { background: var(--nuit); color: #d9d6e6; text-align: center; padding: 3.5rem 1.25rem 2.5rem; }
+    .footer-logo img { height: 26px; width: auto; margin: 0 auto 1.4rem; opacity: .95; }
+    .footer-nav { display: flex; gap: 1.6rem; justify-content: center; margin: 0 0 1.6rem; }
+    .footer-nav a { font-family: var(--serif-body); font-variant: small-caps; letter-spacing: .2em; font-size: .9rem; color: var(--orrose-clair); }
+    .footer-nav a:hover { color: #fff; }
+    .footer-rule { width: 64px; height: 1px; background: var(--olive); margin: 0 auto 1.4rem; opacity: .8; }
+    .footer-copy { font-family: var(--serif-body); color: var(--olive); font-size: .86rem; letter-spacing: .04em; margin: 0; line-height: 1.9; }
+
+    /* ════════════════ スクロール入場フェード ════════════ */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ════════════════ reduced-motion 安全弁 ═════════════ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .hero .stars, .hero .stars2 { opacity: .85; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー（透過オーバーレイ → スクロールで星屑白の地） -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="Petit Chaton トップへ">
+      <img class="logo-light" src="../images/PC-logo-W.gif" width="595" height="105" alt="Petit Chaton（プチシャトン）" />
+      <img class="logo-dark"  src="../images/PC-logo-B.gif" width="595" height="105" alt="" aria-hidden="true" />
+    </a>
+    <nav class="header-nav" aria-label="外部リンク">
+      <a href="https://www.amazon.co.jp/stores/PetitChaton%EF%BC%88%E3%83%97%E3%83%81%E3%82%B7%E3%83%A3%E3%83%88%E3%83%B3%EF%BC%89/page/42B28375-5641-4A6C-8635-CDDB565AC645" target="_blank" rel="noopener noreferrer">Shop</a>
+      <a href="https://www.instagram.com/petitchaton_pc/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+  </header>
+
+  <span id="top"></span>
+  <span id="hdrSentinel" aria-hidden="true" style="position:absolute;top:60vh;height:1px;width:1px"></span>
+
+  <main>
+    <!-- ════ ヒーロー｜L'heure bleue（CSSのみ・画像ゼロ）════ -->
+    <section class="hero" aria-label="Petit Chaton">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="stars2" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 class="hero-brand">Petit&nbsp;Chaton</h1>
+        <p class="hero-tag">Clair de chaton, à l'heure bleue.</p>
+        <p class="hero-sub">夜明け前の、子猫の月明かり。</p>
+        <a class="btn btn-fill" href="https://www.amazon.co.jp/stores/PetitChaton%EF%BC%88%E3%83%97%E3%83%81%E3%82%B7%E3%83%A3%E3%83%88%E3%83%B3%EF%BC%89/page/42B28375-5641-4A6C-8635-CDDB565AC645" target="_blank" rel="noopener noreferrer">
+          Amazonで見る <span class="arrow" aria-hidden="true">&rsaquo;</span>
+        </a>
+      </div>
+      <span class="scroll-hint" aria-hidden="true"></span>
+    </section>
+
+    <!-- ════ イントロ・リード ════ -->
+    <section class="intro reveal" aria-label="イントロダクション">
+      <p class="intro-lead">夜と朝のあいだ、<br>いちばん夢に近い時間に。</p>
+      <p class="intro-body">濃紺の夜がほどけ、空がうっすらと薔薇色に染まりはじめる「青の時間」。眠りと目覚めのあわいに、子猫はそっと月へ寄り添います。Petit Chaton のジュエリーは、その淡くやわらかな光を写し取るように、繊細なローズゴールドで仕立てました。</p>
+    </section>
+
+    <!-- ════ COLLECTION（zig-zag見開き）════ -->
+    <section class="section collection reveal" aria-labelledby="collection-title">
+      <div class="section-head">
+        <h2 class="section-title" id="collection-title">Collection</h2>
+        <p class="section-jp">小さな子猫の、3つの物語</p>
+        <p class="section-lead">ティアドロップの窓から蝶を見上げる猫、ピンクのハートを抱いて夢みる猫、三日月に腰かけて夜を見守る猫。ひとつひとつが、それぞれの夜に灯る小さな物語です。</p>
+      </div>
+
+      <!-- BUTTERFLY NECKLACE / PC002 -->
+      <article class="product">
+        <div class="product-media">
+          <picture>
+            <source srcset="../images/PCwebsite-PC002.avif" type="image/avif" />
+            <source srcset="../images/PCwebsite-PC002.webp" type="image/webp" />
+            <img src="../images/PCwebsite-PC002.jpg" width="700" height="700" alt="BUTTERFLY NECKLACE — ティアドロップ枠に蝶と猫をあしらったローズゴールドのネックレス" loading="lazy" />
+          </picture>
+        </div>
+        <div class="product-text">
+          <p class="product-num">Butterfly Necklace ｜ No.002</p>
+          <h3 class="product-name">Butterfly</h3>
+          <p class="product-jp">蝶を見上げる、ティアドロップの夜</p>
+          <p class="product-desc">きらめく天然石をあしらった蝶と、その姿に見惚れる愛らしい猫。上品なティアドロップ型の枠が、優美でやわらかな雰囲気を運びます。自然の繊細さと猫の可憐さを重ね合わせた、胸もとでそっと目を惹く一点です。</p>
+          <a class="product-link" href="https://www.amazon.co.jp/dp/B0B1CNF1WT" target="_blank" rel="noopener noreferrer">Amazonで見る <span class="arrow" aria-hidden="true">&rsaquo;</span></a>
+        </div>
+      </article>
+
+      <!-- PETIT CHATON / PC001（復活） -->
+      <article class="product">
+        <div class="product-media">
+          <picture>
+            <source srcset="../images/PCwebsite-PC001.avif" type="image/avif" />
+            <source srcset="../images/PCwebsite-PC001.webp" type="image/webp" />
+            <img src="../images/PCwebsite-PC001.jpg" width="700" height="700" alt="月とハートと夢みる子猫をあしらったローズゴールドのネックレス" loading="lazy" />
+          </picture>
+        </div>
+        <div class="product-text">
+          <p class="product-num">Petit Chaton ｜ No.001</p>
+          <h3 class="product-name">Rêverie</h3>
+          <p class="product-jp">月とハートと、夢みる子猫</p>
+          <p class="product-desc">やさしい月のかたわらで、ピンクのハートをそっと抱く子猫。甘く可憐なモチーフが、見ているだけでふんわりとやわらかな気持ちを連れてきます。Petit Chaton のはじまりの面影を宿す、ロマンティックな一点です。</p>
+          <a class="product-link" href="https://www.amazon.co.jp/stores/PetitChaton%EF%BC%88%E3%83%97%E3%83%81%E3%82%B7%E3%83%A3%E3%83%88%E3%83%B3%EF%BC%89/page/42B28375-5641-4A6C-8635-CDDB565AC645" target="_blank" rel="noopener noreferrer">Amazonで見る <span class="arrow" aria-hidden="true">&rsaquo;</span></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ════ MOONLIT スポットライト（情緒の山場・薄明帯）════ -->
+    <section class="spotlight on-dark reveal" aria-labelledby="spotlight-title">
+      <div class="section">
+        <div class="spotlight-media">
+          <picture>
+            <source srcset="../images/PCwebsite-PC003.avif" type="image/avif" />
+            <source srcset="../images/PCwebsite-PC003.webp" type="image/webp" />
+            <img src="../images/PCwebsite-PC003.jpg" width="700" height="700" alt="MOONLIT NECKLACE — 三日月に座る猫とハート型の天然石をあしらったネックレス" loading="lazy" />
+          </picture>
+        </div>
+        <div class="spotlight-text">
+          <p class="eyebrow">Moonlit — Signature</p>
+          <h2 class="spotlight-title" id="spotlight-title">月明かりに、<br>いちばん近いネックレス</h2>
+          <p class="spotlight-en">Moonlit Necklace ｜ No.003</p>
+          <p class="spotlight-body">三日月の上にちょこんと腰かけた猫と、そのそばに寄り添うハート。Petit Chaton の世界観をもっとも静かに、もっとも豊かに物語る看板のデザインです。光の角度でやわらかく表情を変えるローズゴールドが、見るたびにあの「青の時間」を思い出させてくれます。</p>
+          <a class="btn btn-ghost" href="https://www.amazon.co.jp/dp/B0BLYG2Y1Y" target="_blank" rel="noopener noreferrer">Amazonで見る <span class="arrow" aria-hidden="true">&rsaquo;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ CONCEPT ════ -->
+    <section class="section reveal" aria-labelledby="concept-title">
+      <div class="concept-grid">
+        <div>
+          <p class="eyebrow">Concept</p>
+          <h2 class="section-jp" id="concept-title" style="font-size:clamp(1.3rem,3.5vw,1.8rem);margin-bottom:1.2rem">小さな愛らしい子猫、という名前</h2>
+          <div class="concept-body">
+            <p>「Petit Chaton（プチシャトン）」とは、フランス語で「小さな愛らしい子猫」。子猫のように無邪気で魅力的な瞳であなたを見つめる、キャットモチーフのジュエリーをお届けします。</p>
+            <p>見ているだけで心がほどけ、そっとそばに置いておきたくなる——そんなふんわりとした雰囲気を、ひとつひとつのデザインに込めました。</p>
+          </div>
+          <a class="product-link" href="https://www.instagram.com/petitchaton_pc/" target="_blank" rel="noopener noreferrer" style="margin-top:.4rem">Instagramで見る <span class="arrow" aria-hidden="true">&rsaquo;</span></a>
+        </div>
+        <div class="concept-img">
+          <picture>
+            <source srcset="../images/PCwebsite-concept.avif" type="image/avif" />
+            <source srcset="../images/PCwebsite-concept.webp" type="image/webp" />
+            <img src="../images/PCwebsite-concept.jpg" width="1006" height="330" alt="子猫とジュエリーのコンセプトイメージ" loading="lazy" />
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ WHY（選ばれる3つの理由）════ -->
+    <section class="section why reveal" aria-labelledby="why-title">
+      <div class="section-head">
+        <h2 class="section-title" id="why-title">Why Petit Chaton</h2>
+        <p class="section-jp">選ばれる、3つの理由</p>
+      </div>
+      <div class="reasons">
+        <div class="reason">
+          <span class="reason-no">i.</span>
+          <h3>心をほどく、猫モチーフ</h3>
+          <p>三日月に座る猫、蝶を見上げる猫、ハートを抱く猫。すべてに無邪気で愛らしい子猫が息づく、唯一無二のデザインです。</p>
+        </div>
+        <div class="reason">
+          <span class="reason-no">ii.</span>
+          <h3>ローズゴールドと天然石の上質感</h3>
+          <p>繊細なローズゴールドカラーに、ハート型の天然石・キュービックジルコニア。淡い色合いが、やわらかく上品にきらめきます。</p>
+        </div>
+        <div class="reason">
+          <span class="reason-no">iii.</span>
+          <h3>贈り物にふさわしい特別感</h3>
+          <p>甘く可憐で、ちょっと特別。手の届く価格ながら、記念日の贈り物にも、自分へのご褒美にもふさわしい佇まいです。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ GIFT / クロージングCTA（薄明帯）════ -->
+    <section class="gift on-dark reveal" aria-labelledby="gift-title">
+      <div class="section">
+        <p class="eyebrow" style="color:var(--orrose-clair)">For You & Someone Dear</p>
+        <h2 class="gift-title" id="gift-title">自分へのご褒美に。<br>大切な人への贈り物に。</h2>
+        <p class="gift-body">がんばった日のおわりに、自分をいたわるひと粒として。あるいは記念日に、大切な人の胸へそっと夢を贈るしるしとして。Petit Chaton の子猫は、これからあなたのそばに迎えられて、毎日の小さな夜を見守ります。</p>
+        <div class="gift-cta">
+          <a class="btn btn-fill" href="https://www.amazon.co.jp/stores/PetitChaton%EF%BC%88%E3%83%97%E3%83%81%E3%82%B7%E3%83%A3%E3%83%88%E3%83%B3%EF%BC%89/page/42B28375-5641-4A6C-8635-CDDB565AC645" target="_blank" rel="noopener noreferrer">Amazonで探す <span class="arrow" aria-hidden="true">&rsaquo;</span></a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/petitchaton_pc/" target="_blank" rel="noopener noreferrer">Instagramで見る <span class="arrow" aria-hidden="true">&rsaquo;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ CARE & MATERIAL（細字）════ -->
+    <section class="care reveal" aria-labelledby="care-title">
+      <p class="eyebrow" id="care-title">Care &amp; Material</p>
+      <p>繊細なローズゴールドカラー仕上げ、ハート型の天然石・キュービックジルコニアを使用しています。汗・水分・化粧品・香水が付いたときは、やわらかい布でやさしく拭き取ってください。入浴・就寝・運動・水仕事の際はお外しいただくと安心です。使わないときは小袋やケースに分けて保管すると、輝きが長持ちします。天然石は一点ずつ色味や表情が異なります。金属やデザインが肌に合わない場合は、ご使用をお控えください。</p>
+    </section>
+  </main>
+
+  <!-- ════ フッター（藍地・オリーブ署名）════ -->
+  <footer class="site-footer">
+    <div class="footer-logo"><img src="../images/PC-logo-W.gif" width="595" height="105" alt="Petit Chaton" /></div>
+    <nav class="footer-nav" aria-label="外部リンク">
+      <a href="https://www.amazon.co.jp/stores/PetitChaton%EF%BC%88%E3%83%97%E3%83%81%E3%82%B7%E3%83%A3%E3%83%88%E3%83%B3%EF%BC%89/page/42B28375-5641-4A6C-8635-CDDB565AC645" target="_blank" rel="noopener noreferrer">Shop</a>
+      <a href="https://www.instagram.com/petitchaton_pc/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+    <div class="footer-rule" aria-hidden="true"></div>
+    <p class="footer-copy">夜明け前の、子猫の月明かりを、あなたのそばに。<br>&copy; Petit Chaton</p>
+  </footer>
+
+  <script>
+    // ヘッダー：ヒーローを過ぎたら星屑白の地に切替（IntersectionObserver 1個）
+    (function () {
+      var header = document.getElementById('siteHeader');
+      var sentinel = document.getElementById('hdrSentinel');
+      if ('IntersectionObserver' in window && sentinel) {
+        new IntersectionObserver(function (entries) {
+          header.classList.toggle('scrolled', !entries[0].isIntersecting);
+        }, { rootMargin: '0px' }).observe(sentinel);
+      }
+    })();
+
+    // セクション入場フェード（reduced-motion時はCSSで即表示）
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
